@@ -257,7 +257,9 @@ public class DebateMcpTools {
         meta.put(ConversationConstants.ROLE, agentRole);
         meta.put(ConversationConstants.ROUND, String.valueOf(round));
         meta.put(ConversationConstants.PRIORITY, priority);
-        meta.put(ConversationConstants.SCOPE, scope);
+        if (scope != null && !scope.isBlank()) {
+            meta.put(ConversationConstants.SCOPE, scope);
+        }
         if (location != null && !location.isBlank()) {
             meta.put(ConversationConstants.LOCATION, location);
         }
