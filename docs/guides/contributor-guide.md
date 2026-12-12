@@ -292,9 +292,9 @@ Nothing in the casehubio ecosystem — application tier only. DraftHouse is a le
 ## Current State
 
 - Three-module Maven project (`server/api/` + `server/runtime/` + `server/claude-agent/`)
-- Version: `0.2-SNAPSHOT`, Quarkus `3.34.3`, Java 21
-- casehub-qhorus `0.2-SNAPSHOT`, casehub-agency `0.2-SNAPSHOT`, casehub-eidos `0.2-SNAPSHOT`, casehub-platform `0.2-SNAPSHOT`
-- casehub-pages-push `0.2-SNAPSHOT` for typed WebSocket protocol
+- Version: `0.4-SNAPSHOT`, Quarkus `3.34.3`, Java 21
+- casehub-qhorus `0.4-SNAPSHOT`, casehub-agency `0.4-SNAPSHOT`, casehub-eidos `0.4-SNAPSHOT`, casehub-platform `0.4-SNAPSHOT`
+- casehub-pages-push `0.4-SNAPSHOT` for typed WebSocket protocol
 - Quinoa `2.8.3` for frontend build integration
 - 30 MCP tools across 3 tool classes
 - 5 HIL REST endpoints with `DecisionFileWriter` workspace persistence
