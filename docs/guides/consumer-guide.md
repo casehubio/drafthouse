@@ -28,7 +28,7 @@ The browser UI is a casehub-pages workbench with Lit panels: two-panel markdown 
 | `server/runtime/` | `casehub-drafthouse` | Quarkus 3.34.3 app — MCP endpoints, REST APIs, WebSocket push, Qhorus channel integration, reviewer registry, sub-agent dispatch, workspace replay, brainstorming services, terminal endpoint, browser UI |
 | `server/claude-agent/` | `casehub-drafthouse-claude-agent` | Optional module — `ClaudeAgentSdkDebateAgentProvider` (displaces `PlatformDebateAgentProvider` when present) |
 
-All modules use version `0.2-SNAPSHOT`. Java 21. Quarkus 3.34.3.
+All modules use version `0.4-SNAPSHOT`. Java 21. Quarkus 3.39.3.
 
 ---
 
