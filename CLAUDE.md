@@ -1,13 +1,24 @@
+<!-- GENERATED FILE — do not edit directly.
+     Edit claude-md.yaml in this repo + platform.yaml in parent,
+     then run: python3 ../parent/docs/claude-md/generate.py
+     Source: docs/claude-md/template.md + platform.yaml + claude-md.yaml -->
+
 # CLAUDE.md
 
 **Name:** casehub-drafthouse
 
 ## CaseHub Platform Context
 
-This repo is one of 31 in the CaseHub platform — a multi-repo Quarkus/Java
-infrastructure stack for accountable multi-agent AI systems. You are working
-in ONE repo. Other repos own adjacent capabilities. Before designing anything,
-check what already exists and where boundaries are.
+**This repo:** Collaborative document editing, replay
+
+**CaseHub** is a 31-repo Quarkus/Java platform for accountable multi-agent AI systems.
+Four tiers:
+- **Foundation:** platform, ledger, work, qhorus, eidos, neocortex, connectors, worker, ras, desiredstate, iot, pages, mosaic
+- **Orchestration:** engine
+- **Integration:** agency, claudony, workers, openclaw, ops, chat-app, casehub-langchain4j
+- **Applications:** aml, clinical, devtown, life, drafthouse, quarkmind, soc, fsitrading, scaffold
+
+This repo sits in the **applications** tier.
 
 **Pre-release discipline:**
 - Best design is paramount — APIs can change across repos. No backward compatibility constraints.
@@ -38,9 +49,8 @@ CI syncs local guides into parent's copies automatically.
 
 ## Project Type
 
-**Type:** java (Quarkus application)
+**Type:** java
 **Stack:** Java 21 (on Java 26 JVM), Quarkus 3.39.3
-**Frontend:** TypeScript/Lit via Quinoa (Yarn Berry)
 
 ---
 
@@ -49,21 +59,22 @@ CI syncs local guides into parent's copies automatically.
 **Issue tracking:** enabled
 **Repository:** casehubio/drafthouse
 
-All commits reference an issue — `Refs #N` or `Closes #N`.
+All commits reference an issue — `Refs #N` or `Closes #N`. Before implementation,
+check for an active issue. If none, run issue-workflow Phase 1 first.
 
 ---
 
 ## Routing
 
-| Artifact       | Destination | Notes |
-|----------------|-------------|-------|
-| adr            | project     | `docs/adr/` — promoted at epic close |
-| specs          | project     | `docs/specs/` — promoted at epic close |
-| blog           | project     | `docs/blog/` — promoted at work end |
-| plans          | workspace   | stay permanently |
-| design         | workspace   | epic journal stays permanently |
-| snapshots      | workspace   | stay permanently |
-| handover       | workspace   | |
+| Artifact | Destination | Notes |
+|----------|-------------|-------|
+| adr | project | `docs/adr/` — promoted at epic close |
+| specs | project | `docs/specs/` — promoted at epic close |
+| blog | project | `docs/blog/` — promoted at work end |
+| plans | workspace | stay permanently |
+| design | workspace | epic journal stays permanently |
+| snapshots | workspace | stay permanently |
+| handover | workspace |  |
 
 ---
 
@@ -93,15 +104,17 @@ java -jar server/runtime/target/drafthouse-server-runner.jar  # run (port 9001)
 mvn -f server/pom.xml install -DskipTests && mvn -f server/pom.xml test -pl runtime  # test
 ```
 
-Open `http://localhost:9001/?a=/path/to/a.md&b=/path/to/b.md`
-
 **Versions:** Quarkus `3.39.3`, casehub `0.4-SNAPSHOT`.
 
 **Note:** `install` step needed so runtime resolves api from local Maven repository.
 
+**Versions:** Quarkus `3.39.3`, casehub `0.4-SNAPSHOT`. Bump together across all repos.
+
 ---
 
 ## Critical Gotchas
+
+These cause silent failures — read before making changes in the relevant area.
 
 - **Quinoa builds on every `mvn package`.** Frontend changes are picked up automatically — no separate build step needed. But Quinoa also runs during test phase via `@QuarkusTest`.
 - **WebSocket wire format is casehub-pages.** Events use `onPagesEvent()` pattern, not raw WebSocket messages.
@@ -113,8 +126,8 @@ Open `http://localhost:9001/?a=/path/to/a.md&b=/path/to/b.md`
 
 ## IntelliJ MCP Tools
 
-Two servers available: `mcp__intellij__*` and `mcp__intellij-index__*`. Prefer
-IntelliJ over Bash for all code navigation. Check availability at session start.
+Two servers available: `mcp__intellij__*` and `mcp__intellij-index__*`. Prefer IntelliJ over Bash for all code navigation. Check availability at session start.
+
 
 ---
 

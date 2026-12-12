@@ -1,0 +1,76 @@
+name: casehub-drafthouse
+stack: Java 21 (on Java 26 JVM), Quarkus 3.39.3
+github: casehubio/drafthouse
+work_tracking: true
+routing:
+- artifact: adr
+  destination: project
+  notes: '`docs/adr/` — promoted at epic close'
+- artifact: specs
+  destination: project
+  notes: '`docs/specs/` — promoted at epic close'
+- artifact: blog
+  destination: project
+  notes: '`docs/blog/` — promoted at work end'
+- artifact: plans
+  destination: workspace
+  notes: stay permanently
+- artifact: design
+  destination: workspace
+  notes: epic journal stays permanently
+- artifact: snapshots
+  destination: workspace
+  notes: stay permanently
+- artifact: handover
+  destination: workspace
+documentation_index:
+- topic: Internal architecture
+  document: docs/guides/contributor-guide.md
+  section: §Internal Architecture
+- topic: Module details (api, runtime, claude-agent)
+  document: docs/guides/contributor-guide.md
+  section: §Module Details
+- topic: Key SPIs and extension points
+  document: docs/guides/contributor-guide.md
+  section: §Key SPIs and Extension Points
+- topic: Frontend architecture
+  document: docs/guides/contributor-guide.md
+  section: §Frontend
+- topic: Building and testing
+  document: docs/guides/contributor-guide.md
+  section: §Building and Testing
+- topic: MCP tool surface
+  document: docs/guides/consumer-guide.md
+  section: §MCP Tool Surface
+- topic: REST API surface
+  document: docs/guides/consumer-guide.md
+  section: §REST API Surface
+- topic: WebSocket protocol
+  document: docs/guides/consumer-guide.md
+  section: §WebSocket Protocol
+- topic: Reviewer agents
+  document: docs/guides/consumer-guide.md
+  section: §Reviewer Agents
+- topic: Browser UI workbench
+  document: docs/guides/consumer-guide.md
+  section: §Browser UI
+- topic: Architecture record
+  document: ARC42STORIES.MD
+  section: §4 Solution Strategy, §9.4 Layer Entries
+build:
+  commands:
+  - 'mvn -f server/pom.xml package -DskipTests                    # build'
+  - 'java -jar server/runtime/target/drafthouse-server-runner.jar  # run (port 9001)'
+  - 'mvn -f server/pom.xml install -DskipTests && mvn -f server/pom.xml test -pl runtime  # test'
+  notes:
+  - '**Versions:** Quarkus `3.39.3`, casehub `0.4-SNAPSHOT`.'
+  - '**Note:** `install` step needed so runtime resolves api from local Maven repository.'
+critical_gotchas:
+- '**Quinoa builds on every `mvn package`.** Frontend changes are picked up automatically — no separate build step needed.
+  But Quinoa also runs during test phase via `@QuarkusTest`.'
+- '**WebSocket wire format is casehub-pages.** Events use `onPagesEvent()` pattern, not raw WebSocket messages.'
+- '**Shadow DOM encapsulation.** Panels can''t leak styles — use CSS custom properties on `:root` for theming.'
+- '**Do not commit `server/target/`.** Uber-jar is build output.'
+- '**Do not remove the Electron shell.** It is the distribution mechanism.'
+repo_key: drafthouse
+project_type: java
