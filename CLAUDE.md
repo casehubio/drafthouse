@@ -104,8 +104,6 @@ java -jar server/runtime/target/drafthouse-server-runner.jar  # run (port 9001)
 mvn -f server/pom.xml install -DskipTests && mvn -f server/pom.xml test -pl runtime  # test
 ```
 
-**Versions:** Quarkus `3.39.3`, casehub `0.4-SNAPSHOT`.
-
 **Note:** `install` step needed so runtime resolves api from local Maven repository.
 
 **Versions:** Quarkus `3.39.3`, casehub `0.4-SNAPSHOT`. Bump together across all repos.
