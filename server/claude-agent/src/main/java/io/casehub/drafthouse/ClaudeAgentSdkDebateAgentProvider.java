@@ -11,19 +11,18 @@ import jakarta.inject.Inject;
 @ApplicationScoped
 public class ClaudeAgentSdkDebateAgentProvider implements DebateAgentProvider {
 
-    @Inject AgentProvider agentProvider;
+    @Inject
+    dev.langchain4j.model.chat.ChatModel chatModel;
 
     @Override
     public String analyse(AgentTask task) {
-        AgentSessionConfig config = AgentSessionConfig.of(task.systemPrompt(), task.assembledInput());
-        StringBuilder sb = new StringBuilder();
-        agentProvider.invoke(config)
-                .subscribe().asStream()
-                .forEach(event -> {
-                    if (event instanceof AgentEvent.TextDelta td) {
-                        sb.append(td.text());
-                    }
-                });
-        return sb.toString();
+        var messages = new java.util.ArrayList<dev.langchain4j.data.message.ChatMessage>();
+        if (task.systemPrompt() != null && !task.systemPrompt().isBlank()) {
+            messages.add(dev.langchain4j.data.message.SystemMessage.from(task.systemPrompt()));
+        }
+        messages.add(dev.langchain4j.data.message.UserMessage.from(task.assembledInput()));
+        var response = chatModel.chat(
+                dev.langchain4j.model.chat.request.ChatRequest.builder().messages(messages).build());
+        return response.aiMessage().text();
     }
 }

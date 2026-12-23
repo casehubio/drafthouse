@@ -13,44 +13,42 @@ import java.util.logging.Logger;
 @ApplicationScoped
 public class DocumentReviewer {
 
-    private static final Logger LOG = Logger.getLogger(DocumentReviewer.class.getName());
+    private static final Logger       LOG    = Logger.getLogger(DocumentReviewer.class.getName());
     private static final ObjectMapper MAPPER = new ObjectMapper();
 
-    @Inject AgentProvider agentProvider;
+    @Inject
+    dev.langchain4j.model.chat.ChatModel chatModel;
 
     public ReviewResult review(String instructions, String documentA, String documentB,
                                String selectionContext, String reviewHistory, String query) {
         String systemPrompt = instructions + "\n\n"
-                + "## Response Protocol\n"
-                + "Respond with a JSON object with two fields:\n"
-                + "- \"outcome\": one of \"AGREE\", \"QUALIFY\", or \"DECLINE\"\n"
-                + "- \"content\": your analysis\n\n"
-                + "outcome=DECLINE if the query is outside document review scope — explain why.\n"
-                + "outcome=AGREE if you agree and consider this point resolved.\n"
-                + "outcome=QUALIFY if you have more to say — discussion continues.\n"
-                + "Always provide your analysis in the content field.\n"
-                + "Respond with ONLY the JSON object, no other text.";
+                              + "## Response Protocol\n"
+                              + "Respond with a JSON object with two fields:\n"
+                              + "- \"outcome\": one of \"AGREE\", \"QUALIFY\", or \"DECLINE\"\n"
+                              + "- \"content\": your analysis\n\n"
+                              + "outcome=DECLINE if the query is outside document review scope — explain why.\n"
+                              + "outcome=AGREE if you agree and consider this point resolved.\n"
+                              + "outcome=QUALIFY if you have more to say — discussion continues.\n"
+                              + "Always provide your analysis in the content field.\n"
+                              + "Respond with ONLY the JSON object, no other text.";
 
         String userPrompt = "Document A (original):\n" + documentA + "\n\n"
-                + "Document B (revised):\n" + documentB + "\n\n"
-                + selectionContext + "\n\n"
-                + "Review history (prior turns in this session):\n" + reviewHistory + "\n\n"
-                + "Current query: " + query;
+                            + "Document B (revised):\n" + documentB + "\n\n"
+                            + selectionContext + "\n\n"
+                            + "Review history (prior turns in this session):\n" + reviewHistory + "\n\n"
+                            + "Current query: " + query;
 
-        String responseText = collectResponse(AgentSessionConfig.of(systemPrompt, userPrompt));
+        String responseText = collectResponse(systemPrompt, userPrompt);
         return parseResult(responseText);
     }
 
-    private String collectResponse(AgentSessionConfig config) {
-        StringBuilder sb = new StringBuilder();
-        agentProvider.invoke(config)
-                .subscribe().asStream()
-                .forEach(event -> {
-                    if (event instanceof AgentEvent.TextDelta td) {
-                        sb.append(td.text());
-                    }
-                });
-        return sb.toString();
+    private String collectResponse(String systemPrompt, String userPrompt) {
+        var messages = new java.util.ArrayList<dev.langchain4j.data.message.ChatMessage>();
+        messages.add(dev.langchain4j.data.message.SystemMessage.from(systemPrompt));
+        messages.add(dev.langchain4j.data.message.UserMessage.from(userPrompt));
+        var response = chatModel.chat(
+                dev.langchain4j.model.chat.request.ChatRequest.builder().messages(messages).build());
+        return response.aiMessage().text();
     }
 
     private ReviewResult parseResult(String responseText) {
@@ -59,9 +57,9 @@ public class DocumentReviewer {
             if (trimmed.startsWith("```")) {
                 trimmed = trimmed.replaceFirst("^```(?:json)?\\s*", "").replaceFirst("\\s*```$", "").strip();
             }
-            JsonNode node = MAPPER.readTree(trimmed);
-            String outcome = node.has("outcome") ? node.get("outcome").asText() : "DECLINE";
-            String content = node.has("content") ? node.get("content").asText() : trimmed;
+            JsonNode node    = MAPPER.readTree(trimmed);
+            String   outcome = node.has("outcome") ? node.get("outcome").asText() : "DECLINE";
+            String   content = node.has("content") ? node.get("content").asText() : trimmed;
             return switch (outcome.toUpperCase()) {
                 case "AGREE" -> ReviewResult.agree(content);
                 case "QUALIFY" -> ReviewResult.qualify(content);
