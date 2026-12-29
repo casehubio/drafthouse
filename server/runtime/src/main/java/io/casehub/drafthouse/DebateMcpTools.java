@@ -1,6 +1,6 @@
 package io.casehub.drafthouse;
 
-import io.casehub.api.model.TaskStatus;
+import io.casehub.api.model.coordination.TaskStatus;
 import io.casehub.agency.core.AgentRef;
 import io.casehub.agency.core.AgentResult;
 import io.casehub.agency.orchestration.termination.MaxIterationsTermination;

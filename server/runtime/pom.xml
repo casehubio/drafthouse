@@ -22,6 +22,12 @@
       <version>${project.version}</version>
     </dependency>
 
+    <dependency>
+      <groupId>io.casehub</groupId>
+      <artifactId>casehub-coordination-api</artifactId>
+      <version>${casehub.platform.version}</version>
+    </dependency>
+
     <!-- casehub-platform — provides MockCurrentPrincipal @DefaultBean required by Qhorus JPA stores.
          Must be runtime scope in application modules with quarkus:build goal per PLATFORM.md. -->
     <dependency>
