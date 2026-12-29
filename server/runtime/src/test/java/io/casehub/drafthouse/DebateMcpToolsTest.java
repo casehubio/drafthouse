@@ -13,7 +13,7 @@ import java.util.UUID;
 import io.casehub.agency.communication.dispatch.ContextSnapshot;
 import io.casehub.agency.deliberation.conversation.ConversationState;
 import io.casehub.agency.deliberation.conversation.SubTaskFinding;
-import io.casehub.api.model.TaskStatus;
+import io.casehub.api.model.coordination.TaskStatus;
 import io.casehub.eidos.api.AgentDescriptor;
 import io.casehub.eidos.api.Resource;
 import io.casehub.platform.api.identity.ActorType;
