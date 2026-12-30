@@ -5,3 +5,6 @@ build:
   artifact-group: io/casehub
   cache-source: casehubio/casehub-all
   build-file: server/pom.xml
+propagation: dag
+cascade-source: casehubio/casehub-all
+cascade-pipeline: docs/adhoc-topology.yaml
